@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REDMAGIC 11 Pro - El Poder del Gaming</title>
+    
+    <!-- Fuente moderna desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
+
+    <!-- ESTILO (DISEÑO Y ANIMACIONES) -->
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #0071e3;
+            --secondary-accent: #c0c0c0;
+            --red-accent: #ff0000;
+            --transition-speed: 1.2s;
+        }
+
+        /* PRELOADER */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .loader-logo {
+            width: 150px;
+            height: auto;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.3; filter: drop-shadow(0 0 0 rgba(255,0,0,0)); }
+            100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 20px var(--red-accent)); }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: background-color var(--transition-speed) cubic-bezier(0.22, 1, 0.36, 1);
+            overflow-x: hidden;
+        }
+
+        /* BARRA DE PROGRESO DE SCROLL */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-color), #00c6ff);
+            z-index: 2000;
+            transition: width 0.1s ease;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            background: rgba(0, 10, 31, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 2px;
+            font-size: 1.4rem;
+            border-bottom: 1px solid rgba(0, 113, 227, 0.3);
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        main {
+            width: 100%;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 12vh 5vw;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            
+            /* Animación inicial potente */
+            opacity: 0;
+            filter: blur(40px);
+            transform: scale(1.15);
+            transition: 
+                opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1), 
+                transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .slide.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1);
+        }
+
+        .content-box {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* TEXTO CON DEGRADADO PARA IMPACTO */
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 7vw, 4rem);
+            font-weight: 900;
+            margin: 0 0 15px 0;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            background: linear-gradient(180deg, #fff 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .slide[data-bg="#ffffff"] h2 {
+            background: linear-gradient(180deg, #000 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 400;
+            color: rgba(255,255,255,0.8);
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+            line-height: 1.5;
+        }
+
+        .slide[data-bg="#ffffff"] p {
+            color: #333;
+        }
+
+        /* HERO LAYOUT */
+        .hero-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1.5;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .phone-mockup {
+            width: auto;
+            max-height: 85vh; /* Mucho más grande para imágenes verticales */
+            object-fit: contain;
+            filter: drop-shadow(0 0 80px rgba(0, 113, 227, 0.5));
+            animation: float 4s ease-in-out infinite;
+            border-radius: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* HIGHLIGHTS SECTION */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 50px;
+        }
+
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: left;
+            transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .highlight-card:hover {
+            background: rgba(0, 113, 227, 0.1);
+            border-color: var(--accent-color);
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            background: #111;
+            border-radius: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .highlight-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .tech-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30px;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: #aaa;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* TECH DETAIL LAYOUT */
+        .tech-detail-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .tech-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .tech-row.reverse { flex-direction: row-reverse; }
+
+        .tech-content { flex: 1; }
+        .tech-visual {
+            flex: 1;
+            background: rgba(255,255,255,0.02);
+            border-radius: 30px;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* CONTENEDOR DE VIDEO PREMIUM */
+        .video-container {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 50px 100px -20px rgba(0, 113, 227, 0.2);
+            background: #000;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            /* Animación de entrada del video */
+            transform: translateY(60px) scale(0.95);
+            transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 2px solid rgba(0, 113, 227, 0.4);
+        }
+
+        .slide.visible .video-container {
+            transform: translateY(0) scale(1);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* BOTÓN ESTILO GAMER */
+        button {
+            padding: 20px 60px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: var(--accent-color);
+            color: white;
+            border: 2px solid white;
+            border-radius: 5px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 113, 227, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        button:hover {
+            transform: scale(1.1) skew(-5deg);
+            box-shadow: 0 15px 40px rgba(0, 113, 227, 0.6);
+            background: #0056b3;
+        }
+
+        footer {
+            padding: 80px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            background: #00050f;
+            border-top: 1px solid #111;
+        }
+
+        /* DECORACIÓN: LUCES DE FONDO */
+        .bg-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 113, 227, 0.2);
+            transition: 0.3s;
+        }
+
+        .stat-item:hover {
+            background: rgba(0, 113, 227, 0.1);
+            border-color: var(--accent-color);
+        }
+
+        .stat-value {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Highlight para Snapdragon */
+        .snapdragon-highlight {
+            color: var(--red-accent);
+            font-weight: 900;
+        }
+
+        /* RESPONSIVE DESIGN (MÓVILES) */
+        @media (max-width: 768px) {
+            header {
+                font-size: 1rem;
+                padding: 15px 0;
+            }
+
+            .slide {
+                padding: 10vh 5vw;
+            }
+
+            .hero-layout {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .hero-text {
+                max-width: 100%;
+                order: 2;
+            }
+
+            .hero-image {
+                flex: none;
+                height: 40vh;
+                order: 1;
+            }
+
+            .phone-mockup {
+                max-height: 40vh;
+            }
+
+            h2 {
+                font-size: 2.2rem !important;
+                letter-spacing: -1px;
+            }
+
+            p {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .highlight-card {
+                padding: 20px;
+            }
+
+            .tech-row, .tech-row.reverse {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .tech-visual {
+                width: 100%;
+                aspect-ratio: 16/9;
+            }
+
+            .video-container {
+                aspect-ratio: 4/3;
+            }
+
+            button {
+                padding: 15px 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbL_JVTCwca9qrJ4Qh8ad7F3f9o2xO6ubT3yR-G98-DNvsgtSeSOgc3b0K&s=10" alt="RedMagic Logo" class="loader-logo">
+    </div>
+
+    <div id="scroll-progress"></div>
+
+    <header id="main-header">
+        REDMAGIC 11 PRO
+    </header>
+
+    <main>
+        <!-- SECCIÓN 1: HERO (Imagen 2) -->
+        <section class="slide" data-bg="#000000">
+            <div class="bg-glow"></div>
+            <div class="content-box">
+                <div class="hero-layout">
+                    <div class="hero-text">
+                        <h2 style="font-size: clamp(2.5rem, 8vw, 5rem);">REDMAGIC 11 Pro</h2>
+                        <p style="margin: 20px 0; font-size: 1.5rem;">Enciende la nueva generación.</p>
+                        <p style="color: #888; font-size: 1rem;">La potencia definitiva, ahora en tus manos.</p>
+                        <button>Comprar Ahora</button>
+                    </div>
+                    <div class="hero-image">
+                        <!-- Imagen del teléfono principal usando el link que encontraste -->
+                        <img src="https://www.instalki.pl/wp-content/uploads/webp/redmagic-11-pro-global-2.webp" alt="REDMAGIC 11 Pro" class="phone-mockup">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: ASPECTOS DESTACADOS (Imagen 3) -->
+        <section class="slide" data-bg="#000510">
+            <div class="content-box">
+                <h2 style="align-self: flex-start; margin-bottom: 10px;">Aspectos destacados</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card">
+                        <div class="card-img">
+                            <img src="https://mx.redmagic.gg/cdn/shop/files/ES-03_22698ebb-d63e-441a-931c-992ab1c65e61_600x600.png?v=1773142367" alt="Snapdragon 8 Elite">
+                        </div>
+                        <h3 class="card-title">Snapdragon 8 Elite</h3>
+                        <p class="card-desc">Snapdragon 8 Elite Gen 5 más REDMAGIC RedCore R4. Hasta 24GB de RAM y 1TB de almacenamiento.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="card-img">
+                            <img src="https://i.blogs.es/f8bda0/redmagic-refrigeracion/650_1200.webp" alt="Refrigeración AquaCore">
+                        </div>
+                        <h3 class="card-title">AquaCore reforzado</h3>
+                        <p class="card-desc">El primer smartphone producido en masa del mundo con refrigeración líquida activa.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="card-img">
+                            <img src="https://i5.walmartimages.com/asr/970bfecc-bb2f-49b0-a445-b8d977529e31.fbf01442fd545e8e0ad86c250206c669.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Batería 7500mAh">
+                        </div>
+                        <h3 class="card-title">7500 mAh</h3>
+                        <p class="card-desc">Batería masiva de 7,500 mAh, hasta 34.1 horas de uso diario y carga ultra rápida de 80 W.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="card-img">
+                            <img src="https://www.cnet.com/a/img/resize/5edf0cb9aa0f54721d71b59b137345e7d4201254/hub/2025/10/30/a5c720f8-45ba-4d92-a5a6-306ddaa38098/redmagic-11-pro-21.jpg?auto=webp&width=1200" alt="Pantalla BOE X10">
+                        </div>
+                        <h3 class="card-title">Protección visual</h3>
+                        <p class="card-desc">Pantalla BOE X10 fluida y clara con una alta resolución y protección para tus ojos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: DETALLES TÉCNICOS (Imagen 4) -->
+        <section class="slide" data-bg="#000000">
+            <div class="bg-glow"></div>
+            <div class="content-box">
+                <div class="tech-detail-layout">
+                    <!-- Fila 1: Metal Líquido -->
+                    <div class="tech-row">
+                        <div class="tech-content">
+                            <h2 style="font-size: 2.5rem;">Metal Líquido 3.0</h2>
+                            <p>Colocado encima de la cámara de vapor para ofrecer conductividad térmica avanzada sin corrosión, así como una rápida y segura transferencia de calor.</p>
+                        </div>
+                        <div class="tech-visual">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9QfRqgROuPGFi5t2k-_duE9he2rl-7YqDOg&s" alt="Metal Líquido 3.0">
+                        </div>
+                    </div>
+
+                    <!-- Fila 2: Turbo Ventilador -->
+                    <div class="tech-row reverse">
+                        <div class="tech-content">
+                            <h2 style="font-size: 2.5rem;">Que te lleve el viento</h2>
+                            <p>Nuestro ventilador REDMAGIC a 24,000 RPM ofrece el flujo de aire más rápido de la industria, manteniendo el núcleo frío bajo máxima carga.</p>
+                        </div>
+                        <div class="tech-visual">
+                            <img src="https://www.hd-tecnologia.com/imagenes/articulos/2025/10/Redmagic-11-Pro-y-11-Pro-los-primeros-smartphones-gamer-con-refrigeracion-liquida-activa-del-mundo-3.jpg" alt="Turbo Ventilador 24K RPM">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CÁMARA (Visión de Elite) -->
+        <section class="slide" data-bg="#001a4d">
+            <div class="bg-glow"></div>
+            <div class="content-box">
+                <h2 style="font-size: 3rem;">Visión de Elite.</h2>
+                <p>Sensor principal de 50MP con OIS. Captura cada victoria con una claridad asombrosa, incluso en la oscuridad más profunda.</p>
+                <div class="video-container">
+                    <img src="https://external-preview.redd.it/redmagic-11-pro-with-8-000-mah-battery-under-display-camera-v0-4NFpBCRvIBNsQMuuoN9d6OV4Emqu-Cl5JuweFxrGTSs.jpeg?width=640&crop=smart&auto=webp&s=9d6b2c4ad49f81bdeb300042b0214b082f5fa7fc" alt="Cámara Bajo Pantalla 7.0" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PENÚLTIMA: PRODUCTO GIGANTE -->
+        <section class="slide" data-bg="#000000">
+            <div class="content-box">
+                <img src="https://fotografias.lasexta.com/clipping/cmsimages01/2025/11/04/8BA0959A-85FD-45D6-96B4-1BD43FA023FA/nuevo-redmagic-11-pro_96.jpg?crop=1300,731,x0,y9&width=1200&height=675&optimize=low&format=webply" alt="REDMAGIC 11 Pro Gigante" style="width: 100%; max-width: 1200px; border-radius: 40px; filter: drop-shadow(0 0 50px rgba(0, 113, 227, 0.3));">
+            </div>
+        </section>
+
+        <!-- SECCIÓN FINAL -->
+        <section class="slide" data-bg="#0071e3">
+            <div class="content-box">
+                <h2 style="color: white; background: none; -webkit-text-fill-color: white;">Hazte con el Trono.</h2>
+                <p style="color: rgba(255,255,255,0.9);">Únete a la elite del gaming. El REDMAGIC 11 Pro está listo para el combate.</p>
+                <button style="background: white; color: #0071e3; border: none; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">Comprar Ahora</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 REDMAGIC | UAEH</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    preloader.style.visibility = 'hidden';
+                }, 1000);
+            });
+
+            const slides = document.querySelectorAll('.slide');
+            const body = document.body;
+            const scrollProgress = document.getElementById('scroll-progress');
+
+            // 1. ACTUALIZAR BARRA DE PROGRESO
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                scrollProgress.style.width = scrolled + "%";
+            });
+
+            // 2. ANIMACIONES DE ENTRADA (Intersection Observer)
+            const animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            // 3. CAMBIO DE FONDO DINÁMICO
+            const bgObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const color = entry.target.getAttribute('data-bg');
+                        body.style.backgroundColor = color;
+                        
+                        // Ajustar color del header según el fondo
+                        const header = document.getElementById('main-header');
+                        if (color === '#0071e3') {
+                            header.style.color = 'white';
+                            header.style.background = 'rgba(0,10,31,0.4)';
+                            header.style.borderColor = 'rgba(255,255,255,0.3)';
+                        } else if (color === '#ffffff') {
+                            header.style.color = '#0071e3';
+                            header.style.background = 'rgba(255,255,255,0.1)';
+                            header.style.borderColor = 'rgba(0,113,227,0.1)';
+                        } else {
+                            header.style.color = '#0071e3';
+                            header.style.background = 'rgba(0,10,31,0.6)';
+                            header.style.borderColor = 'rgba(0,113,227,0.3)';
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            slides.forEach(slide => {
+                animationObserver.observe(slide);
+                bgObserver.observe(slide);
+            });
+        });
+    </script>
+</body>
+</html>
